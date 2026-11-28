@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TO MY LOVE</title>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@300;400;500&family=Gaegu:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#8fb8de;--cream:#fbf3e0;--beige:#e8d5b5;--brown:#9a7350;--sage:#9db58c;--yellow:#f7e08a;--ink:#5a4632;
+--sky1:#8fc1ec;--sky2:#d9ecf7;--f:'Mali','Sarabun',system-ui,sans-serif;--h:'Gaegu','Mali',cursive}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:var(--f);font-weight:300;color:var(--ink);overflow-x:hidden;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#sky{position:fixed;inset:0;z-index:-1;background:linear-gradient(var(--sky1),var(--sky2));overflow:hidden}
+#sky .o{position:absolute;transition:opacity 2s}
+#sun{width:70px;height:70px;left:0;top:0}
+#moon{width:56px;height:56px;left:0;top:0}
+#stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff8d0;animation:tw 3s infinite alternate}
+@keyframes tw{to{opacity:.2;transform:scale(.6)}}
+.cloud{position:absolute;width:120px;opacity:.9;animation:drift linear infinite}
+@keyframes drift{from{transform:translateX(-160px)}to{transform:translateX(110vw)}}
+svg.ic{display:block}
+/* envelope home */
+#home{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:20px}
+#home.gone{display:none}
+.env{position:relative;width:min(86vw,440px);aspect-ratio:1.45;background:var(--beige);border-radius:6px;box-shadow:0 10px 24px #0003;transform:rotate(-2deg)}
+.env .back{position:absolute;inset:0;background:#e2cba6;border-radius:6px}
+.env .flap{position:absolute;left:0;right:0;top:0;height:56%;background:var(--cream);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s ease;filter:drop-shadow(0 3px 2px #0002)}
+.env.open .flap{transform:rotateX(180deg)}
+.env .front{position:absolute;inset:0;background:linear-gradient(135deg,#f1e2c4,#ead8b6);clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%)}
+.env .t{position:absolute;left:0;right:0;bottom:15%;text-align:center;font:400 clamp(28px,8vw,46px) var(--h);letter-spacing:.06em;color:var(--brown)}
+.env .tape{position:absolute;width:90px;height:24px;background:repeating-linear-gradient(45deg,#b9d3ec 0 6px,#d9e8f5 6px 12px);opacity:.9;box-shadow:0 1px 3px #0002}
+.env .st{position:absolute}
+.btn{font:400 16px var(--f);letter-spacing:.12em;background:var(--yellow);color:var(--ink);border:2px dashed var(--brown);border-radius:22px 18px 24px 16px;padding:12px 26px;cursor:pointer;box-shadow:3px 4px 0 var(--brown)}
+.btn:active{transform:translate(2px,3px);box-shadow:1px 1px 0 var(--brown)}
+.btn[disabled]{opacity:.5}
+/* main */
+#main{display:none;max-width:1100px;margin:0 auto;padding:18px 14px 60px}
+#main.on{display:block}
+h1{font:400 clamp(34px,7vw,56px) var(--h);text-align:center;color:#fff;text-shadow:0 2px 0 #0003}
+.sub{text-align:center;font-size:13px;color:#fff;text-shadow:0 1px 2px #0005;margin-bottom:14px}
+.bar{background:var(--cream);border-radius:14px;padding:10px 14px;margin:0 auto 14px;max-width:520px;text-align:center;font-size:14px;box-shadow:2px 3px 0 #0002;transform:rotate(.6deg)}
+.warn{background:#fff3c4;border:1.5px dashed var(--brown);font-size:12.5px;line-height:1.5;text-align:left}
+.days{display:grid;gap:18px}
+@media(min-width:820px){.days{grid-template-columns:repeat(3,1fr);align-items:start}}
+.day{background:var(--cream);border-radius:6px 14px 8px 16px;padding:16px 12px 12px;position:relative;box-shadow:3px 5px 0 #0002}
+.day:nth-child(2){transform:rotate(.8deg)}.day:nth-child(1){transform:rotate(-.8deg)}
+.day h2{font:400 26px var(--h);display:flex;align-items:center;gap:8px}
+.day .th{font-size:13px;margin-bottom:8px;color:var(--brown)}
+.day.d1{border-top:10px solid #f2b8c6}.day.d2{border-top:10px solid var(--sage)}.day.d3{border-top:10px solid var(--blue)}
+.d1 .th::before{content:"🪷 "}.d2 .th::before{content:"🌱 "}.d3 .th::before{content:"🌳 "}
+.msg{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fffaf0;border:1.5px solid var(--beige);border-radius:10px;padding:9px 10px;margin:6px 0;font:inherit;color:inherit;cursor:pointer}
+.msg b{font:500 15px var(--f);min-width:46px}
+.msg small{display:block;font-size:12px;color:var(--brown)}
+.msg.locked{opacity:.65;cursor:not-allowed;background:#f1e8d6}
+.msg.avail{border-color:var(--blue);background:#eaf4fb;animation:pulse 2.4s infinite}
+.msg.read{background:#eef5e6;border-color:var(--sage)}
+@keyframes pulse{50%{box-shadow:0 0 0 4px #8fb8de55}}
+/* letter stage */
+#stage{position:fixed;inset:0;z-index:20;background:#1d2a4066;backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center}
+#stage.on{display:flex}
+.lw{position:relative;width:min(92vw,520px);height:min(86vh,640px);display:flex;align-items:center;justify-content:center}
+.lenv{position:absolute;bottom:14%;width:100%;aspect-ratio:1.5;background:#e2cba6;border-radius:6px;box-shadow:0 12px 28px #0004;transition:transform .7s,opacity .5s}
+.lenv .flap{position:absolute;left:0;right:0;top:0;height:56%;background:var(--cream);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s;z-index:4}
+.lenv.open .flap{transform:rotateX(180deg);z-index:0}
+.lenv .front{position:absolute;inset:0;background:linear-gradient(135deg,#f1e2c4,#ead8b6);clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%);z-index:3;pointer-events:none}
+.paper{position:absolute;left:6%;right:6%;bottom:5%;height:calc(52% + var(--p,0px));top:auto;background:var(--cream) repeating-linear-gradient(transparent 0 31px,#d8e4ee 31px 32px);border-radius:4px 8px 3px 9px;box-shadow:0 3px 10px #0003;z-index:2;transition:height .6s cubic-bezier(.2,.8,.2,1);overflow:hidden;padding:16px 16px 0;opacity:0}
+.lw:not(.read) .lenv{touch-action:none;cursor:grab}
+.lw.read .lenv{touch-action:auto}
+.lenv.open .paper{opacity:1}
+.paper.out{touch-action:auto;cursor:auto}
+.lw.read .lenv{transform:translateY(120%);opacity:0}
+.lw.read .paper{position:absolute;inset:3% 2% 12%;height:auto;bottom:auto;transform:none;overflow:auto;padding:26px 22px 22px;z-index:6;touch-action:pan-y}
+.paper .meta{font:400 20px var(--h);color:var(--brown);margin-bottom:10px}
+.paper .body{font-size:clamp(15px,2.3vw,18px);line-height:2;white-space:pre-wrap;overflow-wrap:anywhere}
+.lw .act{position:absolute;bottom:2%;left:0;right:0;display:flex;gap:10px;justify-content:center;z-index:7}
+.hint{position:absolute;top:2%;left:0;right:0;text-align:center;color:#fff;font-size:14px;z-index:7}
+@media(orientation:landscape) and (max-height:600px){.lw{width:min(70vw,520px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="star" viewBox="0 0 40 40"><path d="M20 3l4.6 11.2 12 1-9.2 7.8 2.9 11.8L20 28.2 9.7 34.8l2.9-11.8L3.4 15.2l12-1z" fill="#f7e08a" stroke="#9a7350" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+<symbol id="leaf" viewBox="0 0 40 40"><path d="M6 34C4 16 16 5 34 6 35 24 24 36 6 34z" fill="#9db58c" stroke="#6d8a5e" stroke-width="1.6"/><path d="M8 32C16 22 22 16 30 10" stroke="#6d8a5e" stroke-width="1.4" fill="none"/></symbol>
+<symbol id="flower" viewBox="0 0 40 40"><g fill="#fff" stroke="#9a7350" stroke-width="1.4"><circle cx="20" cy="9" r="6"/><circle cx="31" cy="17" r="6"/><circle cx="27" cy="30" r="6"/><circle cx="13" cy="30" r="6"/><circle cx="9" cy="17" r="6"/></g><circle cx="20" cy="21" r="5" fill="#f7e08a" stroke="#9a7350" stroke-width="1.4"/></symbol>
+<symbol id="cloud" viewBox="0 0 120 60"><path d="M25 52a18 18 0 010-36 22 22 0 0142-6 20 20 0 0128 18 17 17 0 01-4 24z" fill="#fff" stroke="#b6cde3" stroke-width="2"/></symbol>
+<symbol id="sunI" viewBox="0 0 80 80"><g stroke="#e8b84a" stroke-width="4" stroke-linecap="round"><path d="M40 4v10M40 66v10M4 40h10M66 40h10M14 14l7 7M59 59l7 7M66 14l-7 7M21 59l-7 7"/></g><circle cx="40" cy="40" r="21" fill="#f7e08a" stroke="#e8b84a" stroke-width="3"/><circle cx="33" cy="38" r="2" fill="#9a7350"/><circle cx="47" cy="38" r="2" fill="#9a7350"/><path d="M34 46q6 5 12 0" stroke="#9a7350" stroke-width="2" fill="none"/></symbol>
+<symbol id="moonI" viewBox="0 0 60 60"><path d="M40 6a26 26 0 100 48A22 22 0 0140 6z" fill="#fdf3c0" stroke="#d9c37a" stroke-width="2.5"/><circle cx="22" cy="26" r="3" fill="#ecd98f"/><circle cx="28" cy="40" r="2" fill="#ecd98f"/></symbol>
+</defs></svg>
+
+<div id="sky">
+ <svg id="sun" class="o ic"><use href="#sunI"/></svg>
+ <svg id="moon" class="o ic" style="opacity:0"><use href="#moonI"/></svg>
+ <div id="stars" class="o" style="inset:0;opacity:0"></div>
+ <svg class="cloud" style="top:12%;animation-duration:120s"><use href="#cloud"/></svg>
+ <svg class="cloud" style="top:28%;width:90px;animation-duration:170s;animation-delay:-60s"><use href="#cloud"/></svg>
+ <svg class="cloud" style="top:6%;width:70px;animation-duration:210s;animation-delay:-120s"><use href="#cloud"/></svg>
+</div>
+
+<section id="home">
+ <div class="env" id="henv">
+  <div class="back"></div>
+  <svg class="st ic" style="left:8%;top:30%;width:44px;transform:rotate(-12deg)"><use href="#flower"/></svg>
+  <svg class="st ic" style="right:9%;top:36%;width:40px;transform:rotate(14deg)"><use href="#leaf"/></svg>
+  <svg class="st ic" style="right:20%;bottom:6%;width:34px"><use href="#star"/></svg>
+  <svg class="st ic" style="left:18%;bottom:8%;width:46px;opacity:.9"><use href="#moonI"/></svg>
+  <svg class="st ic" style="left:42%;top:42%;width:64px"><use href="#cloud"/></svg>
+  <div class="front"></div><div class="flap"></div>
+  <div class="tape" style="left:-18px;top:14px;transform:rotate(-30deg)"></div>
+  <div class="tape" style="right:-18px;bottom:16px;transform:rotate(-28deg);background:repeating-linear-gradient(45deg,#c9d9b8 0 6px,#e2ecd6 6px 12px)"></div>
+  <div class="t">TO MY LOVE</div>
+ </div>
+ <button class="btn" id="openBtn">OPEN LETTER</button>
+</section>
+
+<main id="main">
+ <h1>TO MY LOVE</h1>
+ <p class="sub">Two different worlds, one little story ✦</p>
+ <div class="bar" id="count"></div>
+ <div class="bar warn" id="warn" hidden></div>
+ <div class="days" id="days"></div>
+</main>
+
+<div id="stage">
+ <div class="hint" id="hint">ลากกระดาษขึ้นแล้วปล่อยมือได้ กระดาษจะค้างไว้ หรือกดปุ่มด้านล่าง</div>
+ <div class="lw" id="lw">
+  <div class="lenv" id="lenv"><div class="flap"></div>
+   <div class="paper" id="paper"><div class="meta" id="pmeta"></div><div class="body" id="pbody"></div></div>
+   <div class="front"></div></div>
+  <div class="act"><button class="btn" id="pull">ดึงกระดาษออก</button><button class="btn" id="rd" style="display:none">อ่านจดหมาย</button><button class="btn" id="close">CLOSE LETTER</button></div>
+ </div>
+</div>
+
+<script>
+/* ===== BACKEND CONFIG (Supabase) — fill in, see README steps ===== */
+const CFG={url:"",anon:""}; // e.g. https://xxxx.supabase.co
+const LIVE=false; // โหมดไม่ใช้ Backend: ปลดล็อกตามนาฬิกาเครื่อง เก็บ READ ในเครื่อง
+/* Timeline schedule only (times/ids). Letter TEXT lives in the database and is returned only after the server confirms unlock. */
+const SCHED={1:{date:"2026-12-06",th:"Nature",t:"06:00 08:00 09:00 10:40 12:00 12:05 15:30 18:00 19:30 21:00 21:30 22:00"},
+2:{date:"2026-12-07",th:"Forest",t:"05:30 07:00 08:00 09:30 12:30 14:30 16:50 18:00 19:00 21:00 21:30 22:00"},
+3:{date:"2026-12-08",th:"Memories",t:"05:30 06:30 08:30 09:30 12:00 13:30 14:30 16:00 17:30 19:00 21:00 21:30 22:00"}};
+const MSGS=[];Object.entries(SCHED).forEach(([d,s])=>s.t.split(" ").forEach((t,i)=>MSGS.push({id:`D${d}M${String(i+1).padStart(2,"0")}`,day:+d,n:i+1,date:s.date,time:t,at:new Date(`${s.date}T${t}:00+07:00`).getTime()})));
+const TEXT={
+D1M01:"วันนี้เราม่ายมีมือถือแยะะ ฮรืออออ แฟนพิมพ์มาเลยนะเราจะมาอ่านย้อนหลังนะคะ วันที่ดีนะคะแฟน",
+D1M02:"ตอนนี้เราน่าจะกินข้าวกับะพี่อยุ่ คิดว่าทุกคนน่าจะเฟรนลี่มาก ๆ เบย",
+D1M03:"แฟนทำอายัยอยุ่น้ออออ 👀",
+D1M04:"ตอนนี้เดินทางไปที่จุดปล่อยตัว แล้วก็กำลังแบ่งกลุ่มกัน ผ่านไปกี่ชั่วโมงไม่รู้เนี่ย ให้กินข้าวอีกแล้ว ให้เรากินข้าวเยอะมากกกก T T",
+D1M05:"กินข้าวรึยาง กินข้าวด้วยนะคะ",
+D1M06:"ตอนนี้กำลังจะเดินทางเข้าป่าศึกษาธรรมชาติ จะใช้เวลาสี่ชั่วโมงเลย คิดว่าน่าจะสนุกมาก เพราะว่าจะได้ใช้เวลาเต็มที่กับพี่ ๆ ในสี แล้วก็อาจจะได้ใช้เวลากับพี่ ๆ สีอื่นด้วยก็ได้ ถ้าเหนื่อยเดี๋ยวมาบ่นย้อนหลังนะ 🫩🫩",
+D1M07:"ถึงที่จะพักได้ซักพักแล้ว ตอนนี้น่าจะกำลังรวมกลุ่มเม้ามอยกันอยู่ แล้วก็กำลังเตรียมที่พัก แล้วก็เตรียมอาหารในกลุ่มกันแหละะะ",
+D1M08:"ตอนนี้น่าจากำลังรวมสีแบบว่าหมายถึงว่าเราจะแยกสีกันใช่มะตอนนี้ เรากำลังมานั่งกินข้าวกับสีอื่น แล้วกำลังแบ่งอาหารให้กันกิน",
+D1M09:"ตอนนี้น่าจะทำกิจกรรมอยู่ เป็นกิจกรรมเสริมสร้างความเข้าใจด้านหลักสูตรของคณะวนศาสตร์ แล้วก็กำลังฉีดแสงกิจกรรมวันต่อไป แล้วก็สรุปการเก็บข้อมูลคาร์บอนฟุตพริ้นต์ที่ใช้ในการดำเนินกิจกรรมวันนี้",
+D1M10:"คิดว่าตอนนี้จะทำกิจกรรมเสร็จแล้ว แล้วก็น่าจะมานั่งรวมกลุ่มเม้าท์มอย พี่ไม้น่าจะมาเล่นกับเราแล้วก็พี่ใบหยก ไม่งั้นก็เราก็น่าจะชวนพี่ใบหยกไปเล่นกับพี่ไม้ ไม่งั้นก็พี่ใบหยกอาจจะชวนเราไปเล่นกับพี่ไม้ ไม่งั้นก็พี่ใบหยกอาจจะชวนพี่ไม้มาเล่นกับเรา เอ้ย ไม่งั้นก็พี่ไม้อาจจะชวนพี่ใบหยกมาเล่นกับเราก็ได้ 55554555555 เพราะว่าเราสามคนสนิทกันอยู่แค่นี้ แต่ไม่แน่นะ เราอาจจะสนิทกับคนอื่นเพิ่มก็ได้ เดี๋ยวเราจะมาเล่าให้ฟัง",
+D1M11:"ข้อความวันนี้ยังไม่หมด แต่ว่าเราไม่รู้ว่าแฟนจะนอนตอนไหน เราก็เลยเลือกสามทุ่มครึ่ง เพราะว่าถ้าแฟนนอนเวลานี้แฟนก็อาจจะได้อ่านข้อความเรา ถ้าไม่ได้นอนเวลานี้ ก็ได้อ่านข้อความเหมือนเดิม แฟนพักผ่อนเย้อ ๆ นะคะ คืนที่ดีนะ มีอาไรทำ มีอะไรเที่ยวแงะ ก้เรยจาไม่คิดถุเราสินะ อือือือือ รักแฟนมาก หลับม่ายฝันร้ายเน้อ 👉🏻🩷👈🏻",
+D1M12:"น่าจะได้เวลานอนแล้วแหละ เพราะว่าจริงๆอาจจะไว้กว่านี้ด้วยซ้ำ เราไม่มั่นใจเหมือนกัน เดี๋ยวเรามาเล่าให้ฟังแต่แบบเราก็ไม่รู้เหมือนกันว่าเราจะนอนตอนไหน เพราะว่าเราก็ไม่เรียกว่าเราก็ไม่มีนาฬิกา เราไม่มีมือถือ ก็อาจจะมีคนใส่นาฬิกาไปก็ได้ไง เราไม่ใส่ เราไม่ชอบ ก็นั่นแหละ เดี๋ยวเรามาเล่าให้ฟังนะ แต่คิดว่าเราก็ตั้งไว้ประมาณสี่ทุ่ม แต่ว่าคิดว่าจะนอนไว้กว่านี้อยู่ เพราะว่ากำหนดการก็อาจจะแบบว่าคลาดเคลื่อนอาจจะไวกว่านี้ แล้วก็เราก็น่าจะเหนื่อยมากๆ น่าจะได้นอนไว"
+};
+Object.assign(TEXT,{
+D2M01:"ตอนนี้กำลังตื่นแล้วก็มาทำภารกิจส่วนตัว แฟนยังไม่ตื่นแน่เลย Morning นะคะ",
+D2M02:"ขอให้เวลาเตรียมตัวถึงหกโมง เราไม่มั่นใจว่าหกโมงเนี่ยจะเสร็จไหม เราก็เลยตั้งข้อความนี้ไว้ตอนเจ็ดโมง เพราะว่าเขาจะให้หกโมงถึงเจ็ดถึงแปดโมงเนี่ยเป็นเวลาที่เตรียมอาหารกันในกลุ่ม เราคิดว่าไม่น่าจะนานขนาดนั้น แต่เอาไปว่าตอนนี้เราเตรียมอาหารอยู่",
+D2M03:"เขาให้เรากินข้าวถึงเก้าโมงตอนนี้เราน่าจะกินข้าวอยู่. แต่ว่าน่าตาอาจจะไม่สดใสเท่าไหร่ เพราะว่าเราอ่ะก็ไม่ได้แต่งหน้าไง แล้วก็ยังอาจจะเกิดอาการง่วงอยู่เพราะว่าตื่นเช้ามาก",
+D2M04:"ขอให้เวลาตั้งแต่เก้าโมงถึงเที่ยง ก็สี่ชั่วโมงเหมือนเดิม ในการเดินป่าศึกษาธรรมชาติกับโครงสร้าง และหน้าที่ของระบบนิเวศป่าไม้ ในส่วนนี้เรารู้สึกว่าน่าจะได้ไปกันเป็นสี T T เสียใจง่ะ พี่ไม้เหงาแน่เลย สู้ๆนะ เพราะว่าเราอ่ะอยู่กับพี่ใบหยก แล้วก็มีนาแหละ เราจะไม่อยู่กับคนที่สนิท เติมแฟนน่าจะตื่นแล้ว แฟนจะทำอะไรอยู่ แฟนน่าจะมีกิ๊กอยู่ Have a good day na kun",
+D2M05:"ตอนนี้เราน่าจะกินข้าวอยู่ แต่ว่าไม่ได้ทำเองนะ ไม่ ทำเองนี่แหละ เพราะว่าเราจำได้ว่าพี่เขาให้เตรียมกล่องข้าวมา เลยคิดว่าพี่เขาจะให้ทำเผื่อ ใช่ พี่เขาจะให้ทำเผื่อ ทำเผื่อ แล้วก็ใส่กล่องข้าวไว้เก็บนี่เห็นไหม เรานึกออก",
+D2M06:"เขาให้เวลาตอนบ่ายถึงสี่โมงครึ่งอ่ะ เยอะมาก ทำกิจกรรม Nature appreciation จาทำอารายก่ม่ายยุ้",
+D2M07:"ตอนนี้เขาให้เราปฏิบัติภารกิจส่วนตัวถึงหกโมง แล้วก็เตรียมอาหารกันในกลุ่มด้วย วันนี้คงจาสนุกมากเยยง่ะ แต่ก้คงจาเกน่อยมาก จามารีแคปย้อนหลังนะคะ",
+D2M08:"ตอนนี้น่าจะกินข้าวกันกับพี่ ๆ หลาย ๆ สีอยู่ วันนี้น่าจะสนิทกันมากขึ้น แล้วก็รู้จักกันมากขึ้น น่าจะมีคนรวมถึงเราที่จะกล้าคุยกันมากขึ้นด้วย ❤️❤️❤️",
+D2M09:"ตอนนี้พี่เขาจะให้เวลาถึงในกำหนดการจะเป็นสี่ทุ่ม แต่เราคิดว่ามันน่าจะไม่แบบดึกขนาดนั้น นี่มันเป็นกิจกรรมแนะนำแลกเปลี่ยนทัศนะและสื่อความหมายธรรมชาติ แล้วเราก็จะสรุปกันเก็บข้อมูลคาร์บอนฟุตพริ้นท์ที่ใช้ในการดำเนินกิจกรรมเหมือนเดิม",
+D2M10:"เราคิดว่าวันนี้จะเหนื่อยกว่าวันแรกอีก คิดว่าเราจะนอนไหว คิดว่าจะนอนนี่แหละ แต่ว่าคิดว่าเพิ่งจะจบกิจกรรมมาได้ เราก็เลยอาจจะแบบว่านั่งเม้าท์มอยกับพี่ๆในสี พี่ๆสีอื่นก่อน คิดว่านะ",
+D2M11:"เวลาดี เวลาเดิม แฟนเป็นไงบ้างวันนี้เล่าให้น้องตางฟังหน่อยนะ ออกจากป่าจามาอ่านให้หมดเยย จารีแคปด้วยย ไว้จะดึงรูปออกมาอวด แฟนอย่าลืมพักผ่อนเย้อ ๆ นะคะ ไม่นอนดึกนะ ไม่สะดุ้งตื่นนัคะ ระกแฟนเน้อ ฝันดีนะคะ 🩵",
+D2M12:"เผื่อไว้ เราคิดว่า เอ้ย เราอาจจะยังไม่ได้นอนตอนนั้นไง เออ เพราะแบบอาจจะติดลมเมาเมาไว้หรือว่าอาจจะมีกิจกรรมที่ตั้งวงร้องเพลงอ่ะ แบบที่เขาทำในอันนั้นอ่ะ เออ น่าจะมีนะ เพราะว่าเราเห็นมีตั้งแต่กล้า20 กล้า21ก็มี น่าทำมาก",
+D3M01:"วันนี้พี่เขาแห้เวลาถึงหกโมงครึ่งในการปฏิบัติภารกิจส่วนตัว เพราะว่าวันนี้จะได้ออกจากป่าแล้ว แงะะะ ดีจัยย แต่คิดว่าก้สนุกง่ะะ แอบเสียดาย",
+D3M02:"ตอนนี้มีเวลาถึงแปดโมงครึ่งในการเตรียมอาหารในกลุ่ม แล้วก็รวมถึงเวลากินข้าวด้วย",
+D3M03:"ตอนนี้มีเวลาหนึ่งชั่วโมงในการสรุปกิจกรรมคาร์บอนฟุตพริ้นต์ แล้วก็ดูแลความเรียบร้อยและทำความสะอาดบริเวณพื้นที่ที่เราพักแรมอยู่",
+D3M04:"นี่ มีเวลาสามชั่วโมงครึ่งในการเดินออกจากป่า ออกเดินทางกลับสู่สถานีวิจัย พร้อมเหน่ยแยะ แต่น่าจะเหน่ยน้อยกว่าน้า เพราะชินแนะ",
+D3M05:"ตอนนี้พี่เขาให้พักกินข้าวถึงบ่ายโมง แฟนกินข้าวอ้ะยังง อย่าลืมกินด้วยเน้อ กินขนมเผื่อเราหน่อย เราอยากกินขนม อยากกิน ดูไบชูววี่คุกกี้อ่ะ 😭😭",
+D3M06:"พี่เขาให้ตั้งแต่บ่ายโมงถึงบ่ายสองเนี่ย จะเดินทางต่อจนถึงสถานีวิจัย แงะ คิดถุคุนมากก💔",
+D3M07:"พี่เขาให้เวลาตั้งชั่วโมงครึ่งให้ปฏิบัติภารกิจส่วนตัว ใช่ ให้ปฏิบัติภารกิจส่วนตัวชั่วโมงครึ่ง เราไม่รู้ว่าเราจะได้มือถือหรือยังตอนนี้ เราก็เลยจะตั้งเวลาไว้ต่อ โอเค เนาะ",
+D3M08:"กิจกรรมนี้ใช้เวลาหนึ่งชั่วโมงครึ่ง ก็คือจะเสร็จตอนห้าโมงครึ่ง จะให้ทำกิจกรรมเรียนรู้ระบบนิเวศโดยใช้เกม",
+D3M09:"ตอนนี้กำลังจะกินข้าว คิดว่าน่าจะสนิทกับพี่ ๆ หลายสีเยอะขึ้น แล้วก็ไม่ต้องกินข้าวกันเป็นสี่แล้ว ไม่ต้องกินข้าวแบบว่าในป่า มันก็ต้องนั่งเป็นวงนั่งอะไรอย่างงี้ใช่ไหม เออ ก็น่าจะได้ไปกินข้าวกับคนที่สนิท คนที่รู้จัก กับพงกับเพื่อนอะไรอย่างงี้",
+D3M10:"เวลาดี เวลาเดิมสำหรับทำกิจกรรม แต่วันนี้เวลาเพิ่มมาถึงห้าทุ่มเลย อาจจะเผื่อเวลาไว้ เพราะว่ากิจกรรมวันนี้ก็คือสืบทอดอุดมการณ์ด้านการอนุรักษ์ แล้วก็ประชุมกิจกรรม ปัญหาแล้วก็อุปสรรคและวิธีดำเนินกิจกรรม แล้วก็จะสรุปการเก็บข้อมูลคาร์บอนฟุตพริ้นท์ที่ใช้ในการดำเนินกิจกรรมรวมรวมทั้งหมด แงะะะ",
+D3M11:"เราไม่รู้ว่ากิจกรรมจะเสร็จหรือยัง แล้วก็ไม่รู้ว่าเราจะออกจากป่า พี่เขาจะให้มือถือมั้ยง่ะ คิดว่าจะให้นะ เพราะว่าจะเก็บแค่ตอนเข้าป่า แต่ว่าเผื่อแบบ เผื่อไม่ให้ก็พรุ่งนี้อ่ะ เราอ่ะจะมีกิจกรรมดูนกด้วยตอนหกโมงถึงเจ็ดโมง แล้วเก็บสัมภาระ ปฏิบัติภารกิจส่วนตัว หลังจากนั้นก็จะเป็นพวกกินข้าว สรุปข้อมูล carbon footprint แล้วก็ทำพิธีปิด แล้วก็ให้เกียรติบัตร ก็คือจะได้กลับประมาณตอนเที่ยง",
+D3M12:"วันนี้น่าจะสนุกมากเลย ฮีโร่วันนี้จะเป็นวันที่ได้ทำไอ้นั่นที่นั่งล้อมกันเป็นวง แล้วก็ตรงกลางเป็นกล้าไม้ยี่สิบสอง เพราะเป็นวันสุดท้ายแล้ว แฟนพักผ่อนเยอะๆ คือที่ดีมาก ๆ เราใกล้จะได้กลับแล้ว เดี๋ยวเราจะกลับไปรีแคปทุกอย่างให้ฟังเลย แฟนเป็นยังไงในแต่ละวันก็อย่าลืมเล่าให้เราฟังด้วยน้ะ ได้มือถือเดี๋ยวเราอ่านแน่",
+D3M13:"เราไม่รู้ว่าวันนี้จะนอนตอนไหน เพราะว่าวันนี้เป็นวันสุดท้ายของพวกเรา ของพี่ๆ ของทุกคน วันนี้ก็อาจจะนอนกันดึกมากๆ เพราะว่าเป็นวันสุดท้ายที่จะใช้เวลาร่วมกันแล้ว ก็อาจจะมีเม้าท์มอยถ่ายรูปนู่นนี่นั่น เพราะว่าก็ออกจากป่ากันมาแล้ว ก็นั่นแหละ อาจจะมีถ่ายรูปเก็บไว้เป็นความทรงจำ ก็อาจจะนั่งคุยกันรีแคปให้กันฟังในแต่ละสีของตัวเอง ตอนไปทำกิจกรรม อะไรอย่างงี้ก็อาจจะดึกหน่อย แต่ว่าเราก็จะหยุดไว้ที่สี่ทุ่มนะ เราคิดว่าน่าจะได้มือถือคืนแล้ว"
+});
+const cd=()=>{const n=MSGS.find(m=>m.at>now());return n?`⏳ ข้อความถัดไปเปิดในอีก ${left(n.at-now()).replace("อีก ","")}<br><small>${n.date.split("-").reverse().join("/")} เวลา ${n.time}</small>`:"ปลดล็อกครบทุกข้อความแล้ว 💌"};
+const $=s=>document.querySelector(s);
+/* recipient id: ?r=<token> in link, else generated once */
+const RID=(()=>{try{const q=new URLSearchParams(location.search).get("r");if(q)localStorage.setItem("rid",q);let v=localStorage.getItem("rid");if(!v){v=crypto.randomUUID();localStorage.setItem("rid",v)}return v}catch(e){return"anon"}})();
+const api={
+ async rpc(fn,body){const r=await fetch(`${CFG.url}/rest/v1/rpc/${fn}`,{method:"POST",headers:{apikey:CFG.anon,Authorization:"Bearer "+CFG.anon,"Content-Type":"application/json"},body:JSON.stringify(body||{})});if(!r.ok)throw new Error(r.status);return r.json()},
+ async time(){return LIVE?new Date(await this.rpc("server_time")).getTime():Date.now()},
+ async reads(){return LIVE?this.rpc("list_reads",{p_rid:RID}):[]},          // -> [{message_id, first_read_at}]
+ async open(id){return this.rpc("open_message",{p_rid:RID,p_mid:id})}        // -> {content} or error if still locked (server checks time)
+};
+let offset=0,reads=new Set((()=>{try{return JSON.parse(localStorage.getItem("reads")||"[]")}catch(e){return[]}})());
+const T=new URLSearchParams(location.search).get("t"); // testing only without backend: ?t=2026-12-06T09:00
+let sim=null;
+const now=()=>(sim!==null?sim:T&&!LIVE?new Date(T+"+07:00").getTime():Date.now()+offset);
+async function sync(){try{offset=LIVE?(await api.time())-Date.now():0}catch(e){}}
+/* ===== SKY ===== */
+const STOPS=[[0,"#0b1630","#1d2a55"],[5,"#26345f","#6d6f9c"],[6,"#f4a98a","#fbd9a0"],[9,"#7fbfee","#dcf0fa"],[12,"#6fb4ec","#d6ecf8"],[15,"#8dc2ea","#f6e6b8"],[17,"#f08e6a","#f4b6c8"],[18.5,"#6c5aa0","#e79a8a"],[19.5,"#0f1c3e","#26346a"],[24,"#0b1630","#1d2a55"]];
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a,b,k)=>"rgb("+hx(a).map((v,i)=>Math.round(v+(hx(b)[i]-v)*k)).join(",")+")";
+function bkkHours(ms){const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Bangkok",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(ms);return +p[0].value%24+ +p[2].value/60}
+function sky(){const h=bkkHours(now());let i=STOPS.findIndex((s,j)=>h>=s[0]&&h<STOPS[j+1][0]);const a=STOPS[i],b=STOPS[i+1],k=(h-a[0])/(b[0]-a[0]);
+ const r=document.documentElement.style;r.setProperty("--sky1",mix(a[1],b[1],k));r.setProperty("--sky2",mix(a[2],b[2],k));
+ const W=innerWidth,H=innerHeight;const day=h>=5.5&&h<=18.7,f=(h-6)/12.5;
+ const sun=$("#sun");sun.style.opacity=day?1:0;sun.style.transform=`translate(${W*(.08+.74*f)}px,${H*(.62-.5*Math.sin(Math.PI*Math.min(Math.max(f,0),1)))+(f>.9?(f-.9)*H*2:0)}px)`;
+ const dark=h>=19.5||h<5?1:h>=18.5?h-18.5:h<6?(6-h):0;const nf=Math.min(1,dark);
+ $("#moon").style.opacity=nf;$("#moon").style.transform=`translate(${W*.72}px,${H*.1}px)`;$("#stars").style.opacity=nf;
+ [...$("#stars").children].forEach((s,j)=>s.style.visibility=nf>j/70?"visible":"hidden");}
+for(let i=0;i<70;i++){const s=document.createElement("i");s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*70}%;animation-delay:${Math.random()*3}s`;if(i%9==0)s.style.cssText+=";width:5px;height:5px";$("#stars").appendChild(s)}
+/* ===== TIMELINE ===== */
+const st=m=>reads.has(m.id)?"read":now()>=m.at?"avail":"locked";
+function left(ms){const m=Math.ceil(ms/60000);if(m<60)return`อีก ${m} นาที`;const h=Math.floor(m/60);if(h<24)return`อีก ${h} ชม. ${m%60} นาที`;return`อีก ${Math.floor(h/24)} วัน ${h%24} ชม.`}
+function render(){const D=$("#days");D.innerHTML="";let un=0,rd=0;
+ Object.entries(SCHED).forEach(([d,s])=>{const box=document.createElement("div");box.className="day d"+d;box.innerHTML=`<h2>DAY 0${d}</h2><div class="th">${s.date.split("-").reverse().join("/")} · ${s.th}</div>`;
+  MSGS.filter(m=>m.day==d).forEach(m=>{const k=st(m);if(k!="locked")un++;if(k=="read")rd++;const b=document.createElement("button");b.className="msg "+k;b.disabled=k=="locked";
+   b.innerHTML=`<b>${m.time}</b><span>${k=="read"?"✓ READ":k=="avail"?"💌 AVAILABLE":"🔒 LOCKED"}<small>${k=="locked"?left(m.at-now()):"ข้อความที่ "+m.n}</small></span>`;if(k!="locked")b.onclick=()=>openLetter(m);box.appendChild(b)});D.appendChild(box)});
+ $("#count").innerHTML=`${un} / ${MSGS.length} UNLOCKED<br>${rd} / ${MSGS.length} READ ✓`;
+ const w=$("#warn");w.hidden=false;w.style.textAlign="center";w.innerHTML=cd();if(0)w.innerHTML="⚠️ ยังไม่ได้เชื่อม Backend — เวลาปลดล็อกนี้ใช้นาฬิกาเครื่อง และ<b>ยังไม่บันทึกสถานะ READ ข้ามอุปกรณ์</b> ตัวเนื้อหาจดหมายอยู่ในฐานข้อมูล จึงยังเปิดอ่านไม่ได้จนกว่าจะตั้งค่า (ดูขั้นตอนใน README)"}
+/* ===== LETTER ===== */
+let cur=null,drag=null;
+const L={lenv:$("#lenv"),paper:$("#paper"),lw:$("#lw")};
+async function openLetter(m){cur=m;$("#stage").classList.add("on");L.lw.classList.remove("read");L.paper.classList.remove("out");P=0;L.paper.style.setProperty("--p","0px");$("#rd").style.display="none";
+ $("#pmeta").textContent=`DAY 0${m.day} · ${m.date.split("-").reverse().join("/")} · ${m.time}`;$("#pbody").textContent="…";$("#hint").style.display="";$("#pull").style.display="";
+ L.lenv.classList.remove("open");setTimeout(()=>L.lenv.classList.add("open"),350);
+ const x=TEXT[m.id];if(x===undefined){$("#pbody").textContent="ข้อความของวันนี้ยังไม่ได้ใส่ในเวอร์ชันนี้"}else{$("#pbody").textContent=x;reads.add(m.id);if(!ADM)try{localStorage.setItem("reads",JSON.stringify([...reads]))}catch(e){}}}
+function pullOut(){if(!cur)return;L.lw.classList.add("read");L.paper.classList.add("out");L.paper.style.transform="";$("#hint").style.display="none";$("#pull").style.display="none";$("#rd").style.display="none"}
+let P=0,P0=0;const maxP=()=>L.lw.clientHeight*.6;
+const setP=(v,anim)=>{P=Math.max(0,Math.min(maxP(),v));L.paper.style.transition=anim?"":"none";L.paper.style.setProperty("--p",P+"px");$("#rd").style.display=P>maxP()*.35?"":"none"};
+L.lenv.addEventListener("pointerdown",e=>{if(L.lw.classList.contains("read"))return;drag=e.clientY;P0=P;L.lenv.setPointerCapture(e.pointerId)});
+L.lenv.addEventListener("pointermove",e=>{if(drag==null)return;setP(P0+(drag-e.clientY),false)});
+const endDrag=()=>{drag=null;L.paper.style.transition=""};
+L.lenv.addEventListener("pointerup",endDrag);L.lenv.addEventListener("pointercancel",endDrag);
+$("#pull").onclick=()=>setP(maxP(),true);
+$("#rd").onclick=pullOut;
+$("#close").onclick=()=>{L.lw.classList.remove("read");L.paper.classList.remove("out");setP(0,true);setTimeout(()=>L.lenv.classList.remove("open"),500);setTimeout(()=>{$("#stage").classList.remove("on");render()},1100)};
+/* ===== ADMIN (ทดสอบระบบ) — แตะหัวข้อ TO MY LOVE 5 ครั้ง หรือเติม ?admin ท้ายลิงก์ =====
+   หมายเหตุ: เว็บแบบ static ไม่มีความปลอดภัยจริง รหัสผ่านเก็บเป็นค่า hash เท่านั้น แต่คนที่เปิดดูโค้ดก็ยังพยายามเดาได้ */
+let ADM=false;
+const AH="2349e9eb19fdfb295a83a7c4022d15a1f87056f96af8b7f83667fd66a7cb6f27";
+const sha=async s=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,"0")).join("");
+const ap=document.createElement("div");ap.id="adm";ap.hidden=true;
+ap.innerHTML=`<div id="al"><b>Admin</b><input id="au" placeholder="username" autocapitalize="off" autocomplete="off"><input id="apw" type="password" placeholder="password"><button class="btn" id="ago">LOGIN</button><small id="aerr"></small></div>
+<div id="at" hidden><b>โหมดทดสอบ</b><small>จำลองเวลาไทย (ไม่บันทึก READ จริง)</small><input id="adt" type="datetime-local" value="2026-12-06T09:00"><button class="btn" id="aset">ตั้งเวลานี้</button><button class="btn" id="aall">ปลดล็อกทั้งหมด</button><button class="btn" id="areal">ใช้เวลาจริง</button><button class="btn" id="arst">ล้าง READ (ทดสอบ)</button><button class="btn" id="aout">ออก</button></div>`;
+document.body.appendChild(ap);
+const cs=document.createElement("style");cs.textContent="#adm{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:50;background:var(--cream);border:2px dashed var(--brown);border-radius:14px;padding:10px;max-width:230px;box-shadow:3px 4px 0 #0003}#adm>div{display:flex;flex-direction:column;gap:6px}#adm input{font:inherit;padding:6px;border:1px solid var(--beige);border-radius:8px}#adm .btn{font-size:12px;padding:6px 10px;box-shadow:2px 2px 0 var(--brown)}#adm small{font-size:11px}";document.head.appendChild(cs);
+const resim=()=>{render();sky()};
+cs.textContent+="#adm [hidden],#adm[hidden]{display:none!important}";
+let taps=0,tt;const tap=()=>{taps++;clearTimeout(tt);tt=setTimeout(()=>taps=0,2000);if(taps>=5){taps=0;ap.hidden=false}};
+$("#main h1").addEventListener("click",tap);$(".env .t").addEventListener("click",tap);
+if(new URLSearchParams(location.search).has("admin"))ap.hidden=false;
+$("#ago").onclick=async()=>{try{const h=await sha("tmlv1:"+$("#au").value.trim()+":"+$("#apw").value);if(h===AH){ADM=true;$("#al").hidden=true;$("#at").hidden=false}else $("#aerr").textContent="username หรือรหัสผ่านไม่ถูกต้อง"}catch(e){$("#aerr").textContent="เบราว์เซอร์นี้ใช้ไม่ได้ (ต้องเปิดผ่าน https)"}};
+$("#aset").onclick=()=>{sim=new Date($("#adt").value+":00+07:00").getTime();resim()};
+$("#aall").onclick=()=>{sim=new Date("2026-12-09T00:00:00+07:00").getTime();resim()};
+$("#areal").onclick=()=>{sim=null;resim()};
+$("#arst").onclick=()=>{reads.clear();resim()};
+$("#aout").onclick=()=>{ADM=false;sim=null;ap.hidden=true;$("#al").hidden=false;$("#at").hidden=true;$("#apw").value="";try{reads=new Set(JSON.parse(localStorage.getItem("reads")||"[]"))}catch(e){}resim()};
+/* ===== START ===== */
+$("#openBtn").onclick=async()=>{$("#henv").classList.add("open");setTimeout(()=>{$("#home").classList.add("gone");$("#main").classList.add("on")},1100)};
+(async()=>{await sync();try{reads=new Set((await api.reads()).map(r=>r.message_id))}catch(e){}
+ render();sky();setInterval(()=>{render();sky()},20000);addEventListener("resize",sky);
+ document.addEventListener("visibilitychange",async()=>{if(!document.hidden){await sync();render();sky()}})})();
+</script>
+</body>
+</html>
